@@ -50,7 +50,7 @@ table {
 body {
 	max-width: 1140px;
 	margin:auto;
-	font-family: 'Work Sans' ;
+	font-family: 'Syne' ;
 	font-size: 14px;
 }
 header {
@@ -72,7 +72,7 @@ h1{
 }
 
 h1 > span {
-	font-family: 'Work Sans';
+	font-family: 'Syne';
 	font-size:10px;
 	letter-spacing: 0.1em;
 ;
@@ -209,18 +209,239 @@ footer nav ul {
     background-color: #1D6154;
     color: white;
 }
-
+/* Mode édition */
 .edit-mode {
     text-align: center;
     padding: 10px;
 }
-
+/* Permet de positionner le bouton par rapport à chaque figure */
 .gallery figure {
     position: relative;
 }
-
+/* Positionne le bouton Supprimer sur l'image */
 .gallery figure button {
     position: absolute;
     top: 10px;
     right: 10px;
+}
+
+.modal {
+  display: none; /* cachée*/
+  position: fixed; /* reste fixée à l'écran même si on scroll */
+  top: 0; left: 0;
+  width: 100%; height: 100%; /* prend tout l'écran */
+  background: rgba(0,0,0,0.5); /* fond noir transparent */
+}
+
+.modal.active {
+  display: flex; /* on l'affiche en flex pour centrer */
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modal-content {
+    background: white;
+    box-sizing: border-box;
+    width: 630px;
+    height: auto; 
+    min-height: 670px;
+    overflow-y: auto; /* si ça dépasse, on peut scroller */
+    padding: 60px 105px 40px 105px; 
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h3 {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.modal-content > h3 {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.modal-content hr {
+  width: 100%; 
+  border: none;
+  height: 1px;
+  background: #B3B3B3; 
+  margin: 40px 0 30px 0; /* 40px au dessus, 30px en dessous */
+}
+
+#open-add {
+    display: block;
+    font-family: 'Syne';
+    background: #1D6154;
+    color: white;
+    border: none;
+    border-radius: 60px;
+    padding: 10px 30px;
+    margin: 20px auto 0;
+    cursor: pointer;
+}
+
+#modal-gallery {
+  display: grid; /* une grille */
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* 5 colonnes */
+  gap: 10px; /* espace photos */
+}
+
+#modal-gallery img {
+  width: 100%; /* l'image prend la largeur de sa case */
+  height: auto;
+}
+
+#modal-gallery button {
+  position: absolute; /* poubelle en haut à droite de la photo */
+  top: 5px; right: 5px;
+  background: black;
+  color: white;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+}
+
+#modal-gallery figure {
+  position: relative; 
+}
+
+#close-modal {
+  position: absolute; 
+  top: 26px; 
+  right: 30px; 
+  font-size: 26px; 
+  cursor: pointer; 
+}
+
+.js-modal {
+  font-size: 14px;
+  color: black;
+  text-decoration: none; /* pas souligné */
+}
+
+.portfolio-header {
+  display: flex; /* met sur la même ligne */
+  justify-content: center; 
+  align-items: center; /* aligne verticalement */
+  gap: 15px; 
+  align-items: baseline; /* baseline = le petit texte s'aligne sur la ligne du gros texte */
+  margin-bottom: 1em;
+}
+
+.portfolio-header h2 {
+  margin: 0; 
+}
+
+#back-btn {
+    position: absolute;
+    top: 24px;
+    left: 30px;
+    width: 21px;
+    height: 21px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+}
+.upload-zone {
+    width: 420px;
+    height: 195px;
+    margin: 0 auto;
+    background: #E8F1F6;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.upload-zone i {
+    font-size: 76px;
+    color: #B9C5CC;
+}
+.upload-zone label {
+    background: #CBD6DC;
+    color: #306685;
+    border-radius: 50px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.upload-zone p {
+    width: 94px;
+    height: 12px;
+    margin: 8px auto 0 auto;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+#preview {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+/* Inputs */
+#add-form {
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    gap: 10px;
+    text-align: left;
+    margin: 20px auto 0;
+}
+#add-form label {
+  margin-top: 20px;
+  font-size: 14px;
+}
+#add-form input, #add-form select {
+  height: 51px; 
+  box-sizing: border-box;
+  border: none;
+  box-shadow: 0px 4px 14px rgba(0,0,0,0.09);
+  padding: 0 15px;
+}
+/* Trait */
+#add-form hr {
+  width: 420px;
+  margin: 47px auto 0 auto;
+  border: none;
+  height: 1px;
+  background: #B3B3B3;
+}
+/* Bouton Valider */
+#valider-btn {
+  width: 237px;
+  height: 36px;
+  margin: 30px auto 0 auto;
+  border: none;
+  border-radius: 60px;
+  background: #A7A7A7; /* gris désactivé */
+  color: white;
+  font-family: 'Syne';
+   cursor: default;
+}
+#valider-btn.active {
+  background: #1D6154; /* vert quand actif  */
+  cursor: pointer;
+}
+#add-error {
+    color: #d63636;
+    font-family: 'Work Sans';
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
 }

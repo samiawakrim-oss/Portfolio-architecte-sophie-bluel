@@ -6,9 +6,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
-	<meta name="description" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400&display=swap" rel="stylesheet">	<meta name="description" content="">
 	<link rel="stylesheet" href="./assets/style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 <header>
@@ -34,8 +34,11 @@
 			<p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
 		</article>
 	</section>
-	<section id="portfolio">
-		<h2>Mes Projets</h2>
+    <section id="portfolio">
+        <div class="portfolio-header">
+        <h2>Mes projets</h2>
+        <a href="#" class="js-modal"><i class="fa-regular fa-pen-to-square"></i> modifier</a>
+        </div>
 		<div class="filters"></div>
 		<div class="gallery"></div>
 	</section>
@@ -61,6 +64,47 @@
 		</ul>
 	</nav>
 </footer>
+
+
+<div id="modal" class="modal"> <!-- le grand fond noir qui cache -->
+  <div class="modal-content"> <!-- la fenêtre blanche -->
+    <span id="close-modal">&times;</span>
+    <h3>Galerie photo</h3>
+    <div id="modal-gallery"></div>
+    <hr>
+    <button type="button" id="open-add">Ajouter une photo</button>
+
+<div id="modal-add" style="display:none;">
+  <!-- flèche retour -->
+  <button type="button" id="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+  </button>
+  <h3>Ajout photo</h3>
+
+  <!-- zone bleue pour la photo -->
+  <div class="upload-zone">
+    <i class="fa-regular fa-image"></i>
+    <label for="photo-input">+ Ajouter photo</label>
+    <input type="file" id="photo-input" accept="image/*" hidden>
+    <p>jpg, png : 4mo max</p>
+    <img id="preview" style="display:none;">
+  </div>
+
+  <form id="add-form">
+    <label>Titre</label>
+    <input type="text" id="title-input">
+    <label>Catégorie</label>
+    <select id="category-select"></select>
+    <hr>
+	<p id="add-error"></p>
+    <button type="submit" id="valider-btn" disabled>Valider</button>
+  </form>
+</div>
+
+  </div>
+</div>
+
 <script src="./assets/script.js"></script>
+
 </body>
 </html>
