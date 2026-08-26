@@ -2,7 +2,6 @@
    v2.0 | 20110126
    License: none (public domain)
 */
-
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -23,13 +22,9 @@ time, mark, audio, video {
 	font: inherit;
 	vertical-align: baseline;
 }
-/* HTML5 display-role reset for older browsers */
 article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
 	display: block;
-}
-body {
-	line-height: 1;
 }
 ol, ul {
 	list-style: none;
@@ -46,22 +41,25 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 }
-/** end reset css**/
+
+
 body {
-	max-width: 1140px;
-	margin:auto;
-	font-family: 'Syne' ;
-	font-size: 14px;
+    margin: 0;
+    font-family: 'Syne';
+    font-size: 14px;
+	background-color: #FFFEF8;
 }
 header {
+	width: 1140px;
+	height: 42px;
 	display: flex;
 	justify-content: space-between;
-	margin: 50px 0
+	align-items: center;
+	margin: 50px auto;
 }
 section {
 	margin: 50px 0
 }
-
 h1{
 	display: flex;
 	flex-direction: column;
@@ -70,14 +68,11 @@ h1{
 	font-weight: 800;
 	color: #B1663C
 }
-
 h1 > span {
 	font-family: 'Syne';
 	font-size:10px;
 	letter-spacing: 0.1em;
-;
 }
-
 h2{
 	font-family: 'Syne';
 	font-weight: 700;
@@ -87,35 +82,71 @@ h2{
 nav ul {
 	display: flex;
 	align-items: center;
-	list-style-type: none;
-
+	list-style: none;
+	gap: 30px;
 }
 nav li {
-	padding: 0 10px;
-	font-size: 1.2em;
+	font-family: 'Work Sans';
+	font-size: 16px;
+	font-weight: 400;
 }
-
+nav li img {
+    width: 22px;
+    height: 22px;
+}
+nav li.active {
+    width: 38px;
+    font-weight: 600;
+    color: #000;
+}
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+nav a.active {
+    font-weight: 600;
+}
 li:hover {
 	color: #B1663C;
 }
+
+
 #introduction {
+	width: 1140px;
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
+	gap: 72px; /* 791 - (245+474) = 72px Figma */
+	margin: 139px auto 0 auto; /*231px - header (50+42) = distance Figma */
 }
 #introduction figure {
-	flex: 1
+	width: 474px;
+	height: 355px;
+	margin: 0;
+	flex: none;
 }
 #introduction img {
-	display: block;
-	margin: auto;
-	width: 80%;
+	width: 474px;
+	height: 355px;
+	object-fit: cover;
 }
-
 #introduction article {
-	flex: 1
+	width: 404px;
 }
 #introduction h2 {
-	margin-bottom: 1em;
+	width: 303px;
+	font-family: 'Syne';
+	font-weight: 700;
+	font-size: 30px;
+	color: #1D6154;
+	margin-bottom: 20px;
+}
+#introduction p {
+	font-family: 'Work Sans';
+	font-weight: 400;
+	font-size: 14px;
+	line-height: 16px;
+	color: #3D3D3D;
+	margin-bottom: 12px;
 }
 
 #introduction p {
@@ -132,18 +163,15 @@ li:hover {
 	grid-column-gap: 20px;
 	grid-row-gap: 20px;
 }
-
 .gallery img {
 	width: 100%;
-
 }
 #contact {
 	width: 50%;
-margin: auto;
+    margin: auto;
 }
 #contact > * {
 	text-align: center;
-
 }
 #contact h2{
 	margin-bottom: 20px;
@@ -154,7 +182,6 @@ margin: auto;
 	display: flex;
 	flex-direction: column;
 }
-
 #contact input {
 	height: 50px;
 	font-size: 1.2em;
@@ -168,7 +195,6 @@ margin: auto;
 	border: none;
 	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
 }
-
 input[type="submit"]{
 	font-family: 'Syne';
 	font-weight: 700;
@@ -179,20 +205,33 @@ input[type="submit"]{
 	text-align: center;
 	border-radius: 60px ;
 }
-
-footer nav ul {
-	display: flex;
-	justify-content: flex-end;
-	margin: 2em
+footer {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    height: 60px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 120px;
+    background: white;
 }
-
+footer nav ul {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 60px 0 0;
+}
+footer li {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+}
 .filters {
     display: flex;
     justify-content: center;
     gap: 10px;
     margin: 50px 0;
 }
-
 .filters button {
     font-family: 'Syne';
     font-weight: 700;
@@ -203,7 +242,6 @@ footer nav ul {
     padding: 9px 20px;
     cursor: pointer;
 }
-
 .filters button.active,
 .filters button:hover {
     background-color: #1D6154;
@@ -211,8 +249,43 @@ footer nav ul {
 }
 /* Mode édition */
 .edit-mode {
+    width: 100%;
+    height: 59px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: #000;
+    color: white;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+}
+.edit-mode i {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 2px;
+    opacity: 1;
+    color: white;
+}
+
+.edit-mode span {
+    width: 102px;
+    height: 19px;
+    font-family: 'Work Sans';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
     text-align: center;
-    padding: 10px;
+    color: white;
+    display: flex;
+    align-items: center;
 }
 /* Permet de positionner le bouton par rapport à chaque figure */
 .gallery figure {
@@ -224,35 +297,30 @@ footer nav ul {
     top: 10px;
     right: 10px;
 }
-
 .modal {
-  display: none; /* cachée*/
-  position: fixed; /* reste fixée à l'écran même si on scroll */
+  display: none;
+  position: fixed;
   top: 0; left: 0;
-  width: 100%; height: 100%; /* prend tout l'écran */
-  background: rgba(0,0,0,0.5); /* fond noir transparent */
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
 }
-
 .modal.active {
-  display: flex; /* on l'affiche en flex pour centrer */
+  display: flex;
   justify-content: center;
   align-items: center;
 }
-
-
 .modal-content {
     background: white;
     box-sizing: border-box;
     width: 630px;
     height: auto; 
     min-height: 670px;
-    overflow-y: auto; /* si ça dépasse, on peut scroller */
+    overflow-y: auto;
     padding: 60px 105px 40px 105px; 
     border-radius: 10px;
     text-align: center;
     position: relative;
 }
-
 .modal-content h3 {
   font-family: 'Work Sans', sans-serif;
   font-weight: 400;
@@ -267,15 +335,13 @@ footer nav ul {
     font-weight: 700;
     margin-bottom: 30px;
 }
-
 .modal-content hr {
   width: 100%; 
   border: none;
   height: 1px;
   background: #B3B3B3; 
-  margin: 40px 0 30px 0; /* 40px au dessus, 30px en dessous */
+  margin: 40px 0 30px 0;
 }
-
 #open-add {
     display: block;
     font-family: 'Syne';
@@ -287,33 +353,36 @@ footer nav ul {
     margin: 20px auto 0;
     cursor: pointer;
 }
-
 #modal-gallery {
-  display: grid; /* une grille */
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* 5 colonnes */
-  gap: 10px; /* espace photos */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
 }
-
 #modal-gallery img {
-  width: 100%; /* l'image prend la largeur de sa case */
+  width: 100%;
   height: auto;
 }
-
 #modal-gallery button {
-  position: absolute; /* poubelle en haut à droite de la photo */
-  top: 5px; right: 5px;
-  background: black;
-  color: white;
-  padding: 4px 6px;
-  border-radius: 3px;
-  border: none;
-  cursor: pointer;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 17px;
+    height: 17px;
+	background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2px;
 }
-
+#modal-gallery button i {
+    font-size: 9px;
+}
 #modal-gallery figure {
   position: relative; 
 }
-
 #close-modal {
   position: absolute; 
   top: 26px; 
@@ -321,26 +390,21 @@ footer nav ul {
   font-size: 26px; 
   cursor: pointer; 
 }
-
 .js-modal {
   font-size: 14px;
   color: black;
-  text-decoration: none; /* pas souligné */
+  text-decoration: none;
 }
-
 .portfolio-header {
-  display: flex; /* met sur la même ligne */
+  display: flex;
   justify-content: center; 
-  align-items: center; /* aligne verticalement */
   gap: 15px; 
-  align-items: baseline; /* baseline = le petit texte s'aligne sur la ligne du gros texte */
+  align-items: baseline;
   margin-bottom: 1em;
 }
-
 .portfolio-header h2 {
   margin: 0; 
 }
-
 #back-btn {
     position: absolute;
     top: 24px;
@@ -388,13 +452,11 @@ footer nav ul {
     letter-spacing: 0;
     text-align: center;
 }
-
 #preview {
   width: 100%;
   max-height: 150px;
   object-fit: contain;
 }
-/* Inputs */
 #add-form {
     display: flex;
     flex-direction: column;
@@ -414,7 +476,6 @@ footer nav ul {
   box-shadow: 0px 4px 14px rgba(0,0,0,0.09);
   padding: 0 15px;
 }
-/* Trait */
 #add-form hr {
   width: 420px;
   margin: 47px auto 0 auto;
@@ -422,20 +483,19 @@ footer nav ul {
   height: 1px;
   background: #B3B3B3;
 }
-/* Bouton Valider */
 #valider-btn {
   width: 237px;
   height: 36px;
   margin: 30px auto 0 auto;
   border: none;
   border-radius: 60px;
-  background: #A7A7A7; /* gris désactivé */
+  background: #A7A7A7;
   color: white;
   font-family: 'Syne';
-   cursor: default;
+  cursor: default;
 }
 #valider-btn.active {
-  background: #1D6154; /* vert quand actif  */
+  background: #1D6154;
   cursor: pointer;
 }
 #add-error {
@@ -444,4 +504,65 @@ footer nav ul {
     font-size: 12px;
     text-align: center;
     margin-top: 15px;
+}
+/* Page de connexion */
+#login {
+    width: 379px;
+    margin: 100px auto 0 auto;
+}
+#login h2 {
+    font-family: 'Syne';
+    font-weight: 700;
+    font-size: 30px;
+    text-align: center;
+    color: #1D6154;
+    margin-bottom: 40px;
+}
+#login form {
+    display: flex;
+    flex-direction: column;
+    width: 379px;
+    margin: 0 auto;
+}
+#login label {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0 0 7px 0;
+    color: #3D3D3D;
+}
+#login input[type="email"],
+#login input[type="password"] {
+    width: 379px;
+    height: 51px;
+    box-sizing: border-box;
+    border: none;
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+    margin-bottom: 30px;
+    background: white;
+    padding: 0 15px;
+}
+#login input[type="submit"] {
+    width: 179px;
+    height: 36px;
+    margin: 10px auto 30px auto;
+    border-radius: 60px;
+    border: none;
+    font-family: 'Syne';
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    background-color: #1D6154;
+    cursor: pointer;
+}
+#login > a {
+    display: block;
+    width: 139px;
+    margin: 0 auto;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #3D3D3D;
+    text-align: center;
+    text-decoration: underline;
 }
