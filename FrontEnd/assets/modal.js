@@ -85,8 +85,11 @@ backBtn.addEventListener("click", showGalleryView); // clic sur ← -> revient e
 
 
 modifierBtn.addEventListener("click", (e) => {
+
     e.preventDefault(); // bloque le lien
+    displayModalGallery(allWorks);
     showGalleryView(); // on s'assure qu'on est bien en Vue 1 au départ
+
     modal.classList.add("active"); // ouvre la modale
 });
 

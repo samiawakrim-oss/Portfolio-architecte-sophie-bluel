@@ -114,15 +114,17 @@ li:hover {
 #introduction {
     display: flex;
     align-items: center;
-    max-width: 1000px;
-    margin: 100px auto 0;
+    justify-content: center;
+    gap: 72px; /* 791px - (245px+474px) = 72px Figma */
+    width: 1140px;
+    margin: 139px auto 0 auto; /* 50px header + 42px header + 139px = 231px top Figma */
 }
 
 #introduction figure {
-	width: 474px;
-	height: 355px;
-	margin: 0;
-	flex: 1
+    width: 474px;
+    height: 355px;
+    margin: 0;
+    flex: none;
 }
 #introduction img {
 	width: 474px;
@@ -131,7 +133,7 @@ li:hover {
 }
 #introduction article {
 	width: 404px;
-	flex: 1
+	flex: none;
 }
 #introduction h2 {
 	width: 303px;

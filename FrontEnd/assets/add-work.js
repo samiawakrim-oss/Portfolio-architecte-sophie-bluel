@@ -85,7 +85,6 @@ function checkForm() { // on vérifie si on peut activer le bouton Valider
 
 
 // et on oublie pas de le brancher sur les 3 champs :
-photoInput.addEventListener("change", checkForm); // quand on choisit une photo -> on vérifie
 titleInput.addEventListener("input", checkForm); // quand on tape le titre -> on vérifie
 categorySelect.addEventListener("change", checkForm); // quand on change de catégorie -> on vérifie
 
@@ -136,7 +135,10 @@ addForm.addEventListener("submit", async (e) => {
         // 4. on ferme et on recharge
         document.getElementById("modal").classList.remove("active");
 
-        getWorks(); // la fonction qui recharge la galerie
+        getWorks().then((works) => {
+        displayWorks(works);
+        displayModalGallery(works);
+}); // Récupère les travaux mis à jour puis actualise les deux galeries
 
     } else {
 
