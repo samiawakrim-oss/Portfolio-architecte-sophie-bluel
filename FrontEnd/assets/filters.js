@@ -7,7 +7,6 @@ async function getCategories() { // Récupère les catégories et crée les bout
 
     const categories = await reponse.json();
 
-
     const btnTous = document.createElement("button");
 
     btnTous.classList.add("active");
@@ -42,10 +41,10 @@ async function getCategories() { // Récupère les catégories et crée les bout
             btn.classList.add("active");
 
 
-            const filtered = allWorks.filter(work => work.categoryId === cat.id);
+            const filtered = allWorks.filter(work => work.categoryId === cat.id); // Filtre les travaux par catégorie
 
-            displayWorks(filtered);
-        });
+            displayWorks(filtered); // réaffiche uniquement les travaux filtrés
+        });      
 
 
         filtersContainer.appendChild(btn);

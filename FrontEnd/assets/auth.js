@@ -46,7 +46,7 @@ if (token) {
 
 } else {
 
-    loginLink.innerText = "Login";
+    loginLink.innerText = "login";
 
     modifierBtn.style.display = "none"; // on cache si pas connecté
 }
